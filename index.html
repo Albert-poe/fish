@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biolume: Deep Sea Evolution</title>
+  <meta name="description" content="Evolve your glowing deep sea fish by eating smaller prey, dodging leviathans, and surviving the glowing ocean depths in this Canvas-based action game.">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Modern clean typography from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Game Canvas -->
+  <canvas id="gameCanvas"></canvas>
+  <!-- Mute Button Toggle -->
+  <button id="btn-mute" aria-label="Toggle sound">🔊</button>
+  <!-- Heads Up Display (HUD) -->
+  <div id="hud" class="hud-container">
+    <div class="hud-row">
+      <div class="hud-item">
+        <span class="hud-label">Evol Tier:</span>
+        <span id="level-val" class="hud-value">Plankton Nibbler</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Score:</span>
+        <span id="score-val" class="hud-value">0</span>
+      </div>
+    </div>
+    <!-- Level growth bar -->
+    <div class="progress-container">
+      <div class="progress-label">Growth to next Evolution</div>
+      <div class="progress-bar">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+    </div>
+    <!-- Speed boost meter -->
+    <div class="progress-container">
+      <div class="progress-label">Speed Boost (SPACE/Click)</div>
+      <div class="progress-bar mini">
+        <div id="boost-fill" class="progress-bar-fill boost"></div>
+      </div>
+    </div>
+  </div>
+  <!-- Start Screen Overlay -->
+  <div id="start-screen" class="overlay active">
+    <div class="glass-panel">
+      <h1 class="logo">BIOLUME</h1>
+      <p class="subtitle">Deep Sea Evolution</p>
+      <div class="instructions">
+        <h3>How to Play</h3>
+        <ul>
+          <li>Swim by moving your cursor / touch pointer.</li>
+          <li>Consume fish smaller than you (marked in <span class="text-green">Green</span> or <span class="text-purple">Purple</span>) to grow.</li>
+          <li>Avoid fish larger than you (marked in <span class="text-red">Red</span>) or you'll get eaten!</li>
+          <li>Beware of <span class="text-purple">Purple Shielded Fish</span>—they have a chance to dodge your attack!</li>
+          <li>Click or tap Spacebar to activate a speed boost.</li>
+          <li>Reach the final evolution tier to fight the legendary golden **Leviathan Boss**!</li>
+        </ul>
+      </div>
+      <button id="btn-start" class="btn-primary">Dive In</button>
+    </div>
+  </div>
+  <!-- Game Over Screen Overlay -->
+  <div id="gameover-screen" class="overlay">
+    <div class="glass-panel">
+      <h2 class="gameover-title">Consumed</h2>
+      <p class="summary-text">You were eaten by a larger deep-sea predator.</p>
+      <div class="stats-panel">
+        <div class="stat-row">
+          <span>Final Tier:</span>
+          <strong id="final-level-val">-</strong>
+        </div>
+        <div class="stat-row">
+          <span>Final Score:</span>
+          <strong id="final-score-val">0</strong>
+        </div>
+      </div>
+      <button id="btn-restart" class="btn-primary">Respawn</button>
+    </div>
+  </div>
+  <!-- Victory Screen Overlay -->
+  <div id="victory-screen" class="overlay">
+    <div class="glass-panel victory">
+      <h2 class="victory-title">Leviathan Defeated</h2>
+      <p class="summary-text">You have successfully reached the apex evolution of the deep ocean!</p>
+      <div class="stats-panel">
+        <div class="stat-row">
+          <span>Final Apex Score:</span>
+          <strong id="vic-score-val">0</strong>
+        </div>
+      </div>
+      <button id="btn-victory-restart" class="btn-primary">Swim Again</button>
+    </div>
+  </div>
+  <!-- Pause Screen Overlay -->
+  <div id="pause-screen" class="overlay">
+    <div class="glass-panel">
+      <h2>Game Paused</h2>
+      <p>Press ESC or P to resume swimming.</p>
+      <button id="btn-resume" class="btn-primary">Resume</button>
+    </div>
+  </div>
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
